@@ -357,16 +357,16 @@ struct Rectangle
     [[nodiscard]] constexpr Rectangle removeFromTop (T amountToRemove) noexcept
     {
         const Rectangle r { position.x, position.y, width, juce::jmin (amountToRemove, height) };
-        position.y += r.h;
-        height -= r.h;
+        position.y += r.getHeight();
+        height -= r.getHeight();
         return r;
     }
 
     [[nodiscard]] constexpr Rectangle removeFromLeft (T amountToRemove) noexcept
     {
         const Rectangle r { position.x, position.y, juce::jmin (amountToRemove, width), height };
-        position.x += r.w;
-        width -= r.w;
+        position.x += r.getWidth();
+        width -= r.getWidth();
         return r;
     }
 
@@ -404,18 +404,18 @@ struct Rectangle
     {
         return { position.x + static_cast<T> (width * proportionalRect.pos.x),
                  position.y + static_cast<T> (height * proportionalRect.pos.y),
-                 proportionOfWidth (proportionalRect.w),
-                 proportionOfHeight (proportionalRect.h) };
+                 proportionOfWidth (proportionalRect.getWidth()),
+                 proportionOfHeight (proportionalRect.getHeight()) };
     }
 
     [[nodiscard]] constexpr bool operator== (const Rectangle& other) const noexcept
     {
-        return position == other.position && width == other.width && height == other.height;
+        return position == other.position && width == other.getWidth() && height == other.height;
     }
 
     [[nodiscard]] constexpr bool operator!= (const Rectangle& other) const noexcept
     {
-        return position != other.position || width != other.width || height != other.height;
+        return position != other.position || width != other.getWidth() || height != other.height;
     }
 
     [[nodiscard]] constexpr Rectangle<int> toNearestInt() const noexcept

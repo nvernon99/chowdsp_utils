@@ -28,7 +28,7 @@ void TooltipComponent::paint (juce::Graphics& g)
 
         auto whitespace = juce::String();
         auto font = g.getCurrentFont();
-        while (font.getStringWidth (whitespace) < font.getStringWidth (name + ": "))
+        while (juce::GlyphArrangement::getStringWidth (font, whitespace) < juce::GlyphArrangement::getStringWidth (font, name + ": "))
             whitespace += " ";
 
         g.setColour (findColour (textColourID));
